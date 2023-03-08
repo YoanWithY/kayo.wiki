@@ -17,11 +17,11 @@ $$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \
 * $n \in \mathbb{N}: n <$ `MAX_VERTEX_ATTRIBS` the number of vertex attributes
 * $v \in \mathbb{N}$ the index of the vertex attribute/its `layout(location)` in GLSL
 * $s(v) \in \mathbb{N}$ the size of the $v$-th attribute (components * component size in bytes)
-* $k(i) \in \mathbb{N}: 1 \leq k(i) \leq 4$
+* $k(i) \in \mathbb{N}: 1 \leq k(i) \leq 4$ the number of components of the output
 * $m \in \mathbb{N}:$
-	* Interleaved: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS`
-	* Seperated: $\displaystyle m <$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS`
-
+	* `INTERLEAVED_ATTRIBS`: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS`
+	* `SEPARATE_ATTRIBS`: $\displaystyle m <$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS`
+The difference between `INTERLEAVED_ATTRIBS` and `SEPERATE_ATTRIBS` is that the elements of the codomains $m$-tuple are stored in separate buffers in the `INTERLEAVED_ATTRIBS` mode whereas in `SEPERATE_ATTRIBS` mode all elements of the tuple are stored consecutively. 
 
 ### Sequence
 A special case that is often useful and particularly easy to implement is the evaluation of a function
