@@ -5,14 +5,34 @@ This essential can be thought of as a very basic implementation of GPGPU.
 
 ## Mathematical Considerations
 
-### General
+### General Idea
 One can use the TF functionality to evaluate and capture the result of functions of the form
 $$f : \lbrace0,1\rbrace^k \rightarrow \lbrace 0,1 \rbrace ^m$$
-where $32 \mid k,m$, as GLSL ES only strictly specifies 32 bit [data types](https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf#page=29).
+but with some further restrictions to $k$ and $m$ as GLSL ES only strictly specifies data types for [output](https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf#page=29) and the input is implicitly limited to what the vertex attributes can deliver.
+
+### Mathematical structure of transform feedback in practice
+Modeling that TF works with vertex attributes as inputs and vertex shader outputs as output the functions domain and codomain adjust:
+$$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \left( \lbrace 0, 1 \rbrace_i^{32 \cdot k(i)} \right) _{i = 0}^m$$
+
+* $n \in \mathbb{N}: n <$ `MAX_VERTEX_ATTRIBS` the number of vertex attributes
+* $v \in \mathbb{N}$ the index of the vertex attribute/its `layout(location)` in GLSL
+* $s(v) \in \mathbb{N}$ the size of the $v$-th attribute (components * component size in bytes)
+* $k(i) \in \mathbb{N}: 1 \leq k(i) \leq 4$
+* $m \in \mathbb{N}:$
+	* Interleaved: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS`
+	* Seperated: $\displaystyle m <$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS`
+
 
 ### Sequence
 A special case that is often useful and particularly easy to implement is the evaluation of a function
 $$f : \mathbb{N} \rightarrow \lbrace 0,1 \rbrace ^m$$
 as it does not require any VAO creation and can be directly executes using [`gl.drawArrays(gl.POINTS, 0, n);`](https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glDrawArrays.xhtml) where $n \in \mathbb{N}$ is the number of function evaluations/vertex shader invocations and the index can be obtained with the built-in variable `gl_VertexID`. 
+
+### Domain Remapping
+The domain of $f$ can be remapped to an interval $[a, b]_{\mathbb{Q}}$ by using a linear function of the form
+$$g : \mathbb{N} \rightarrow \mathbb{Q}, i \mapsto i \cdot \frac{b-a}{n} + a$$
+
+# Practical Considerations
+
 
 If not stated differently blockquotes are from [OpenGL Wiki](https://www.khronos.org/opengl/wiki/Main_Page).
