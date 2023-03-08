@@ -1,1 +1,0 @@
-This section explains the principles behind the WebGL implementation.
