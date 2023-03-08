@@ -21,7 +21,8 @@ $$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \
 * $m \in \mathbb{N}:$
 	* `INTERLEAVED_ATTRIBS`: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS`
 	* `SEPARATE_ATTRIBS`: $\displaystyle m <$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS`
-The difference between `INTERLEAVED_ATTRIBS` and `SEPERATE_ATTRIBS` is that the elements of the codomains $m$-tuple are stored in separate buffers in the `INTERLEAVED_ATTRIBS` mode whereas in `SEPERATE_ATTRIBS` mode all elements of the tuple are stored consecutively. 
+
+The difference between `INTERLEAVED_ATTRIBS` and `SEPERATE_ATTRIBS` is that the elements of the codomains $m$-tuple are stored in separate buffers in the  `SEPERATE_ATTRIBS` mode whereas in `INTERLEAVED_ATTRIBS` mode all elements of the tuple are stored consecutively (interleaved). 
 
 ### Sequence
 A special case that is often useful and particularly easy to implement is the evaluation of a function
