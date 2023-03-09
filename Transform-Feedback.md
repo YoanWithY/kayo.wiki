@@ -13,15 +13,15 @@ but with some further restrictions to $k$ and $m$ as GLSL ES only strictly speci
 Modeling that TF works with vertex attributes as inputs and vertex shader outputs as output the functions domain and codomain adjust:
 $$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \left( \lbrace 0, 1 \rbrace_i^{32 \cdot k(i)} \right) _{i = 0}^m$$
 
-* $n \in \mathbb{N}: n <$ `MAX_VERTEX_ATTRIBS (minimum 16)` the number of vertex attributes 
+* $n \in \mathbb{N}: n <$ [`MAX_VERTEX_ATTRIBS (minimum 16)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=289) the number of vertex attributes 
 * $v \in \mathbb{N}$ the index of the vertex attribute/its `layout(location)` in GLSL
 * $s(v) \in \mathbb{N}$ the size of the $v$-th attribute (components * component size in bytes)
-* $k(i) \in \mathbb{N}$: the number of components of the output
+* $k(i) \in \mathbb{N}$: the number of components of the $i$-th output
 	* `INTERLEAVED_ATTRIBS`: $1 \leq k(i) \leq 16$
-	* `SEPARATE_ATTRIBS`: $1 \leq k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS`
+	* `SEPARATE_ATTRIBS`: $1 \leq k(i) \leq$ [`MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS (minimum 4)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=292)
 * $m \in \mathbb{N}:$
-	* `INTERLEAVED_ATTRIBS`: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS (minimum 64)`
-	* `SEPARATE_ATTRIBS`: $\displaystyle m <$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS (minimum 4)`
+	* `INTERLEAVED_ATTRIBS`: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ [`MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS (minimum 64)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=292)
+	* `SEPARATE_ATTRIBS`: $\displaystyle m <$ [`MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS (minimum 4)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=292)
 
 The difference between `INTERLEAVED_ATTRIBS` and `SEPERATE_ATTRIBS` is that the elements of the codomains $m$-tuple are stored in separate buffers in the  `SEPERATE_ATTRIBS` mode whereas in `INTERLEAVED_ATTRIBS` mode all elements of the tuple are stored consecutively (interleaved). 
 
