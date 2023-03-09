@@ -23,7 +23,7 @@ $$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \
 	* `INTERLEAVED_ATTRIBS`: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ [`MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS (minimum 64)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=292)
 	* `SEPARATE_ATTRIBS`: $\displaystyle m <$ [`MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS (minimum 4)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=292)
 
-The difference between `INTERLEAVED_ATTRIBS` and `SEPERATE_ATTRIBS` is that the elements of the codomains $m$-tuple are stored in separate buffers in the  `SEPERATE_ATTRIBS` mode whereas in `INTERLEAVED_ATTRIBS` mode all elements of the tuple are stored consecutively (interleaved). 
+The difference between `INTERLEAVED_ATTRIBS` and `SEPERATE_ATTRIBS` is that the elements of the codomains tuple are stored in separate buffers in the  `SEPERATE_ATTRIBS` mode whereas in `INTERLEAVED_ATTRIBS` mode all elements of the tuple are stored consecutively (interleaved). 
 
 ## Sequence
 A special case that is often useful and particularly easy to implement is the evaluation of a function
@@ -38,7 +38,7 @@ $$g : \mathbb{N} \rightarrow \mathbb{Q}, i \mapsto i \cdot \frac{b-a}{n} + a$$
 There are two main use cases for TF. GPGPU and transformation capture.
 
 ## GPGPU
-It is not necessary to use TF for GPGPU in OpenGL ES and WebGL1/2. Most if not any operation that can be performed by TF can also be simulated by rendering a full screen quad and do the GPGPU computation in the fragment shader.
+It is not necessary to use TF for GPGPU in OpenGL ES and WebGL1/2. Most if not any operation that can be performed by TF can also be simulated using fragment shaders. The Idea is to store the required data in a texture (or otherwise accessible data structure) and render a full screen quad. The output of the fragment shader is the texture containing the result. A texture is nothing but a 2D array which is nothing but array with special requirements. This technique alters the requirements of the input and output data format, making it effectively more complicated to organize the data.
 
 ## transformation capture
 Capturing transformation may become more difficult as the complexity of the problem you try to solve increases. This is mainly due to the fact that you Ideally want to use the result of TF directly as a vertex attribute in a subsequent draw call which requires the layout of the TF result to match that of the one specified by [`vertexAttribPointer`](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/vertexAttribPointer?retiredLocale=de).
