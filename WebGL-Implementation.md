@@ -33,13 +33,13 @@ as it does not require any VAO creation and can be directly executes using [`gl.
 The domain of $f$ can be remapped to an interval $[a, b]_{\mathbb{Q}}$ by using a linear function of the form
 $$g : \mathbb{N} \rightarrow \mathbb{Q}, i \mapsto i \cdot \frac{b-a}{n} + a$$
 
-# Practical Considerations
+## Practical Considerations
 There are two main use cases for TF. GPGPU and transformation capture.
 
-## GPGPU
+### GPGPU
 It is not necessary to use TF for GPGPU in OpenGL ES and WebGL1/2. Most if not any operation that can be performed by TF can also be simulated by rendering a full screen quad and do the GPGPU computation in the fragment shader.
 
-## transformation capture
+### transformation capture
 Capturing transformation may become more difficult as the complexity of the problem you try to solve increases. This is mainly due to the fact that you Ideally want to use the result of TF directly as a vertex attribute in a subsequent draw call which requires the layout of the TF result to match that of the one specified by [`vertexAttribPointer`](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/vertexAttribPointer?retiredLocale=de).
 
 If not stated differently blockquotes are from [OpenGL Wiki](https://www.khronos.org/opengl/wiki/Main_Page).
