@@ -13,6 +13,7 @@ but with some further restrictions to $k$ and $m$ as GLSL ES only strictly speci
 Modeling that TF works with vertex attributes as inputs and vertex shader outputs as output the functions domain and codomain adjust:
 $$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \left( \lbrace 0, 1 \rbrace_i^{32 \cdot k(i)} \right) _{i = 0}^m$$
 
+* $(X_i) _{i=1}^n$ ist the syntax for an $n$-tuple with each element indexed by $i \in [1,n] _{\mathbb{N}}$
 * $n \in \mathbb{N}: n <$ [`MAX_VERTEX_ATTRIBS (minimum 16)`](https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf#page=289) the number of vertex attributes 
 * $v \in \mathbb{N}$ the index of the vertex attribute/its `layout(location)` in GLSL
 * $s(v) \in \mathbb{N}$ the size of the $v$-th attribute (components * component size in bytes)
