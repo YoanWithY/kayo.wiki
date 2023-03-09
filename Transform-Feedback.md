@@ -16,7 +16,9 @@ $$f : \left(\lbrace 0, 1 \rbrace_v^{8 \cdot s(v)}\right)_{v=0}^{n} \rightarrow \
 * $n \in \mathbb{N}: n <$ `MAX_VERTEX_ATTRIBS (minimum 16)` the number of vertex attributes 
 * $v \in \mathbb{N}$ the index of the vertex attribute/its `layout(location)` in GLSL
 * $s(v) \in \mathbb{N}$ the size of the $v$-th attribute (components * component size in bytes)
-* $k(i) \in \mathbb{N}: 1 \leq k(i) \leq 4$ the number of components of the output
+* $k(i) \in \mathbb{N}$: the number of components of the output
+	* `INTERLEAVED_ATTRIBS`: $1 \leq k(i) \leq 16$
+	* `SEPARATE_ATTRIBS`: $1 \leq k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS`
 * $m \in \mathbb{N}:$
 	* `INTERLEAVED_ATTRIBS`: $\displaystyle \sum_{i=0}^{m - 1} k(i) \leq$ `MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS (minimum 64)`
 	* `SEPARATE_ATTRIBS`: $\displaystyle m <$ `MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS (minimum 4)`
