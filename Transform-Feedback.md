@@ -51,7 +51,16 @@ It is not necessary to use TF for GPGPU in OpenGL ES and WebGL1/2. Most if not a
 Transformation capturing is not an established concept. In this article it refers to a special case of GPGPU there the result is intended to be used as the input of a subsequent draw call. Capturing transformation may become more difficult as the complexity of the problem you try to solve increases. This is mainly due to the fact that you ideally want to use the result of TF ***directly*** as a vertex attribute in a subsequent draw call. This requires the TF output layout to match that of the specified [`vertexAttribPointer`](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/vertexAttribPointer).
 
 # Example - Rendering Lines
-A Line is nothing but a thin rectangle. To get it drawn smoothly (AA) we want to use the gradient technique which can render accurate AA on axis aligned lines and produces a decent approximation on non axis aligned lines. For this we effectively need to render two rectangles per line segment (to get the gradient symmetrically). One possible vertex layout for a single line segment could be the following:
+Usually one would expect a line to be evenly thick everywhere. But when using perspective projection, things get smaller (and thus thinner) as further they are away from the camera. But we want behavior like this:
+
+![2023-03-13 13-52-15](https://user-images.githubusercontent.com/114243111/224711161-b4b3355b-cba4-46ec-93a6-850436df2271.gif)
+
+Note how the lines are evenly thick even in the distance. To get this one would
+1. calculate the projection of the line on the screen
+2. calculate the normal of the projected line 
+3. offset the according vertices by the normal independently from the projection
+
+With regular OpenGL this can simply be realized by rendering `GL_LINES` and using a geometry shader to output the triangles. Unfortunately there is no geometry shader in WebGL 1/2. So we have to get a little creative. A Line is nothing but a thin rectangle. To get it drawn smoothly (AA) we want to use the gradient technique which can render accurate AA on axis aligned lines and produces a decent approximation on non axis aligned lines. For this we effectively need to render two rectangles per line segment (to get the gradient symmetrically). One possible vertex layout for a single line segment could be the following:
 
 ![image](https://user-images.githubusercontent.com/114243111/224694736-b105380d-16cb-428e-ad77-e3e95ce65a13.svg)
 
@@ -60,3 +69,4 @@ Others are possible, but here we are going to use this with indices `(0, 1, 3), 
 for (let i = 0; i < numLineSegments * 6; i += 6)
 	indices.push(i, i + 1, i + 3, i + 3, i + 1, i + 4, i + 1, i + 2, i + 4, i + 4, i + 2, i + 5);
 ```
+From here one could hand the data of the line segment to each vertex (using an appropriate vertex attribute) and do the calculation as described above per vertex. While possible that would mean doing step 1-3 12 times per segment. Alternatively one can use TF to precalculate the normal offsets and store them in a vertex attribute. With this approach each segment is processed only ones by the TF and the offset can be applied during the rendering of the lines. 
