@@ -48,4 +48,15 @@ When it comes to GPGPU the evaluation of mathematical functions is an ideal task
 It is not necessary to use TF for GPGPU in OpenGL ES and WebGL1/2. Most if not any operation that can be performed by TF can also be simulated using fragment shaders. The Idea is to store the required data in a texture (or otherwise accessible data structure) and render a full screen quad. The output of the fragment shader is the texture containing the result. A texture is nothing but a 2D array which is nothing but array with special requirements. This technique alters the requirements of the input and output data format, making it effectively more complicated to organize the data. Also, the data from a texture can not be directly bound to a `ARRAY_BUFFER`.
 
 ## Transformation Capture
-Transformation capturing is not an established concept. For this article it refers to a special case of GPGPU there the result is intended to be used as the input of a subsequent draw call. Capturing transformation may become more difficult as the complexity of the problem you try to solve increases. This is mainly due to the fact that you ideally want to use the result of TF ***directly*** as a vertex attribute in a subsequent draw call which requires the layout of the TF output result to match that of the one specified by [`vertexAttribPointer`](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/vertexAttribPointer?retiredLocale=de).
+Transformation capturing is not an established concept. In this article it refers to a special case of GPGPU there the result is intended to be used as the input of a subsequent draw call. Capturing transformation may become more difficult as the complexity of the problem you try to solve increases. This is mainly due to the fact that you ideally want to use the result of TF ***directly*** as a vertex attribute in a subsequent draw call. This requires the TF output layout to match that of the specified [`vertexAttribPointer`](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/vertexAttribPointer).
+
+# Example - Rendering Lines
+A Line is nothing but a thin rectangle. To get it drawn smoothly (AA) we want to use the gradient technique which can render accurate AA on axis aligned lines and produces a decent approximation on non axis aligned lines. For this we effectively need to render two rectangles per line segment (to get the gradient symmetrically). One possible vertex layout for a single line segment could be the following:
+
+![image](https://user-images.githubusercontent.com/114243111/224694736-b105380d-16cb-428e-ad77-e3e95ce65a13.svg)
+
+Others are possible, but here we are going to use this with indices `(0, 1, 3), (3, 1, 4), (1, 2, 4), (4, 2, 5)`. This pattern is easily repeatable with a loop like:
+```typescript
+for (let i = 0; i < numLineSegments * 6; i += 6)
+	indices.push(i, i + 1, i + 3, i + 3, i + 1, i + 4, i + 1, i + 2, i + 4, i + 4, i + 2, i + 5);
+```
