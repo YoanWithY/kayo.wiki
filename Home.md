@@ -5,7 +5,7 @@ The scene graph describes how the different objects of a scene are related to on
 
 which reads:
 * a Scene has a collection of any number of Sets
-* a Set is part of at least on scenes
+* a Set is part of at least on scene
 * a Set has a collection of an number of child Sets
 * a Set has at most one (direct) parent Set exactly when it is its child
 * a Set has a collection of any number of R3Objects
