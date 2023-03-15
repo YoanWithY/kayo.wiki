@@ -6,4 +6,9 @@ The meta mesh graph describes how the concepts of the mesh are related to one an
 ![Meta Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MetaMeshGraph.svg)
 
 which reads:
-* 
+* a Face contains at least 3 SharedEdges
+* a SharedEdge is associated with an number of Faces
+* a SharedEdge contains exactly 2 SharedVertxs
+* a SharedVertex is associated with any number of SharedEdges
+* a SharedVertex contains any number Vertexs
+* a Vertex can only exist as a child of exectly one SharedVertex
