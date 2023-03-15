@@ -1,4 +1,4 @@
-# Scene Meta Graph
+# Meta Scene Graph
 The scene graph describes how the different objects of a scene are related to one another. The meta scene graph shows how different concepts of the engine are related to one another. The meta scene graph in UML-style for Kayo is:
 
 ![Scene Graph drawio](https://github.com/YoanWithY/kayo/blob/main/wiki/MetaSceneGraph.svg)
