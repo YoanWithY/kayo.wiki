@@ -18,3 +18,14 @@ Also: For each `SharedEdge` $E_0$ associated with a `Face` there must exist two 
 * $\text{EV} \subseteq \text{SharedEdge} \times \text{SharedVertex}$
 $$\forall F \in \text{Face} : \forall (F, E_0) \in \text{FE}: \exists! (F,E_1),(F,E_2) \in \text{FE}: E_0\ \text{EV}\ V_0 \land E_1\ \text{EV}\ V_0 \land E_0\ \text{EV}\ V_1 \land E_2\ \text{EV}\ V_1$$
 * with $E_0 \neq E_1$ and $E_0 \neq E_2$ and $E_1 \neq E_2$ and $V_0 \neq V_1$
+
+# Building Intuition with Examples
+While the concept of points, edges and faces seams simple and intuitive there are some properties that are not that obvious.
+## Shared Vertex & Shared Edge
+The concept of what I call ***shared vertex*** is one of the intuitively counterintuitive concepts. Consider the following graphic:
+
+![Mesh Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGeometry.svg)
+
+Structurally these are 2 triangles each defined by 3 vertices. 6 Vertices in total. But one intuitively understands this structure as build by 4 vertices. This is because two vertices share the same position attribute value. As $V_1$ is moved we would expect both triangles to adapt. The position attribute is somewhat special as it is what will eventually build the geometry, which kind of is the point of all the effort. In Kayo this structure would typically be stored in like this:
+
+![Mesh Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphOrdered.svg)
