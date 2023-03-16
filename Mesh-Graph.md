@@ -12,7 +12,7 @@ which reads:
 * an `Edge` is parent of exactly 2 `Vertex`s
 * a `Vertex` is child of at most 2 `Edge`s
 * a `Vertex` is a compositional part of exactly 1 `SharedVertex`
-* a `SharedEdge` contains any number ´Edge´s
+* a `SharedEdge` contains any number `Edge`s
 * a `SharedEdge` is parent of exactly 2 `SharedVertex`
 * a `SharedVertex` is child of any number of `SharedEdge`s
 * a `SharedVertex` contains any number of `Vertex`s
@@ -42,8 +42,8 @@ Having the extra `SharedVertex` wrapper on top seams redundant at the moment. As
 ## Edges
 Let's create two edges. Now the graph is more complicated:
 
-![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGeometry.svg) yields 
-![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGraph.svg)
+![Edge Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGeometry.svg) yields 
+![Edge Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGraph.svg)
 
 An "E" represents a `SharedEdge` and an "e" an `Edge`. Now let's test against the requirements of the model:
 - [x] a `SharedEdge` contains any number `Edge`s
@@ -54,6 +54,24 @@ An "E" represents a `SharedEdge` and an "e" an `Edge`. Now let's test against th
 - [x] a `SharedVertex` contains any number of `Vertex`s
 
 ## Faces
+Let's create a Face. The graph gets even more complicated:
+
+![Face Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphFaceGeometry.svg) yields 
+![Face Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphFaceGraph.svg)
+
+- [x] a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edge`s `SharedEdge`
+- [x] an `Edge` is child of at most 1 `Face`
+- [x] an `Edge` is a compositional part of exactly 1 `SharedEdge`
+- [x] an `Edge` is parent of exactly 2 `Vertex`s
+- [x] a `Vertex` is child of at most 2 `Edge`s
+- [x] a `Vertex` is a compositional part of exactly 1 `SharedVertex`
+- [x] a `SharedEdge` contains any number `Edge`s
+- [x] a `SharedEdge` is parent of exactly 2 `SharedVertex`
+- [x] a `SharedVertex` is child of any number of `SharedEdge`s
+- [x] a `SharedVertex` contains any number of `Vertex`s
+
+Now the benefit of `SharedVertex` is apparent. $V_1$ and $V_2$ are connected to two `Vertex`s. Changing one will adjust both underling vertices. The concept expands to edges as well. 
+
 ## Shared Vertex & Shared Edge
 Let's focus on the interaction layer first. The concept of what I call a ***shared vertex*** is one of the intuitively counterintuitive concepts. Consider the following graphic:
 
