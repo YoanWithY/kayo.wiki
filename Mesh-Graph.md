@@ -15,7 +15,7 @@ which reads:
 * a `SharedEdge` contains any number ´Edge´s
 * a `SharedEdge` is parent of exactly 2 `SharedVertex`
 * a `SharedVertex` is child of any number of `SharedEdge`s
-* a `SharedVertex` is contains any number of `Vertex`s
+* a `SharedVertex` contains any number of `Vertex`s
 
 Also: For each `SharedEdge` $E_0$ associated with a `Face` there must exist two other `SharedEdges` $E_1,E_2$ such that one is associated with one same `SharedVertx` as $E_0$ and the other is associated with the other `SharedVertex` from $E_0$. Or more formaly:
 * $\text{FE} \subseteq \text{Face} \times \text{SharedEdge}$
@@ -35,7 +35,7 @@ A "V" represents a `SharedVertex` and a "v" a `Vertex`. Now let's test against t
 - [x] a `Vertex` is child of at most 2 `Edge`s
 - [x] a `Vertex` is a compositional part of exactly 1 `SharedVertex`
 - [x] a `SharedVertex` is child of any number of `SharedEdge`s
-- [x] a `SharedVertex` is contains any number of `Vertex`s
+- [x] a `SharedVertex` contains any number of `Vertex`s
 
 Having the extra `SharedVertex` wrapper on top seams redundant at the moment. As soon as multiple faces come into play it will make sense why having them is beneficial.
 
@@ -46,12 +46,12 @@ Let's create two edges. Now the graph is more complicated:
 ![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGraph.svg)
 
 An "E" represents a `SharedEdge` and an "e" an `Edge`. Now let's test against the requirements of the model:
+- [x] a `SharedEdge` contains any number ´Edge´s
+- [x] a `SharedEdge` is parent of exactly 2 `SharedVertex`
 - [x] a `Vertex` is child of at most 2 `Edge`s
 - [x] a `Vertex` is a compositional part of exactly 1 `SharedVertex`
 - [x] a `SharedVertex` is child of any number of `SharedEdge`s
-- [x] a `SharedVertex` is contains any number of `Vertex`s
-- [x] a `SharedEdge` contains any number ´Edge´s
-- [x] a `SharedEdge` is parent of exactly 2 `SharedVertex`
+- [x] a `SharedVertex` contains any number of `Vertex`s
 
 ## Faces
 ## Shared Vertex & Shared Edge
