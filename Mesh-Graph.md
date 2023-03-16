@@ -28,16 +28,31 @@ While the concept of points, edges and faces seams simple and intuitive there ar
 ## Vertices
 Let's say you want to store single vertices. The structure is straight forward.
 
-![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphVerticesGeometry.svg)
+![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphVerticesGeometry.svg) yields 
 ![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphVerticesGraph.svg)
 
-Here a "V" represents a `SharedVertex` and a "v" a `Vertex`. Now let's test against the reqirements of the model:
+A "V" represents a `SharedVertex` and a "v" a `Vertex`. Now let's test against the requirements of the model:
 - [x] a `Vertex` is child of at most 2 `Edge`s
 - [x] a `Vertex` is a compositional part of exactly 1 `SharedVertex`
 - [x] a `SharedVertex` is child of any number of `SharedEdge`s
 - [x] a `SharedVertex` is contains any number of `Vertex`s
 
+Having the extra `SharedVertex` wrapper on top seams redundant at the moment. As soon as multiple faces come into play it will make sense why having them is beneficial.
+
 ## Edges
+Let's create two edges. Now the graph is more complicated:
+
+![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGeometry.svg) yields 
+![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGraph.svg)
+
+An "E" represents a `SharedEdge` and an "e" an `Edge`. Now let's test against the requirements of the model:
+- [x] a `Vertex` is child of at most 2 `Edge`s
+- [x] a `Vertex` is a compositional part of exactly 1 `SharedVertex`
+- [x] a `SharedVertex` is child of any number of `SharedEdge`s
+- [x] a `SharedVertex` is contains any number of `Vertex`s
+- [x] a `SharedEdge` contains any number ´Edge´s
+- [x] a `SharedEdge` is parent of exactly 2 `SharedVertex`
+
 ## Faces
 ## Shared Vertex & Shared Edge
 Let's focus on the interaction layer first. The concept of what I call a ***shared vertex*** is one of the intuitively counterintuitive concepts. Consider the following graphic:
