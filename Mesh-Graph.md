@@ -6,8 +6,10 @@ The meta mesh graph describes how the concepts of the mesh are related to one an
 ![Meta Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MetaMeshGraph.svg)
 
 which reads:
-* a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edges`s `SharedEdge`
-* an `Edge` is child of exactly one `Face`
+* a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edge`s `SharedEdge`
+* an `Edge` is child of exactly 1 `Face`
+* an `Edge` is a composition part of exactly 1`SharedEdge`
+* an `Edge` is parent of exactly 2 `Vertex`s
 * a `SharedEdge` contains exactly 2 `SharedVertx`s
 * a `SharedVertex` is associated with any number of `SharedEdge`s
 * a `SharedVertex` contains any number ´Vertexs´
