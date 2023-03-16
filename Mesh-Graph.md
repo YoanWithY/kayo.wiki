@@ -8,12 +8,14 @@ The meta mesh graph describes how the concepts of the mesh are related to one an
 which reads:
 * a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edge`s `SharedEdge`
 * an `Edge` is child of exactly 1 `Face`
-* an `Edge` is a composition part of exactly 1`SharedEdge`
+* an `Edge` is a compositional part of exactly 1 `SharedEdge`
 * an `Edge` is parent of exactly 2 `Vertex`s
-* a `SharedEdge` contains exactly 2 `SharedVertx`s
-* a `SharedVertex` is associated with any number of `SharedEdge`s
-* a `SharedVertex` contains any number ´Vertexs´
-* a `Vertex` can only exist as a child of exactly one `SharedVertex`
+* a `Vertex` is child of exactly 1 `Edge`
+* a `Vertex` is a compositional part of exactly 1 `SharedVertex`
+* a `SharedEdge` contains any number ´Edge´s
+* a `SharedEdge` is parent of exactly 2 `SharedVertex`
+* a `SharedVertex` is child of any number of `SharedEdge`s
+* a `SharedVertex` is contains any number of `Vertex`s
 
 Also: For each `SharedEdge` $E_0$ associated with a `Face` there must exist two other `SharedEdges` $E_1,E_2$ such that one is associated with one same `SharedVertx` as $E_0$ and the other is associated with the other `SharedVertex` from $E_0$. Or more formaly:
 * $\text{FE} \subseteq \text{Face} \times \text{SharedEdge}$
@@ -24,10 +26,11 @@ $$\forall F \in \text{Face} : \forall (F, E_0) \in \text{FE}: \exists! (F,E_1),(
 # Building Intuition with Examples
 While the concept of points, edges and faces seams simple and intuitive there are some properties that are not that obvious.
 ## Shared Vertex & Shared Edge
-The concept of what I call ***shared vertex*** is one of the intuitively counterintuitive concepts. Consider the following graphic:
+Let's focus on the interaction layer first. The concept of what I call a ***shared vertex*** is one of the intuitively counterintuitive concepts. Consider the following graphic:
 
 ![Mesh Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGeometry.svg)
 
-Structurally these are 2 triangles each defined by 3 vertices. 6 Vertices in total. But one intuitively understands this structure as build by 4 vertices. This is because two vertices share the same position attribute value. As $V_1$ is moved we would expect both triangles to adapt. The position attribute is somewhat special as it is what will eventually build the geometry, which kind of is the point of all the effort. In Kayo this structure would typically be stored in like this:
+Structurally these are 2 triangles each defined by 3 vertices. 6 Vertices in total. But one intuitively understands this structure as build by 4 vertices. This is because two vertices share the same position attribute value. As $V_1$ is moved we would expect both triangles to adapt. The position attribute is somewhat special as it is what will eventually build the geometry, which kind of is the point of all the effort. The graph of the structure would look like this (interaction layer):
 
-![Mesh Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphOrdered.svg)
+![Mesh Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphOrdered.svg) or
+![Mesh Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphSorted.svg)
