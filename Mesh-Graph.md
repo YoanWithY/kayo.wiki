@@ -10,7 +10,7 @@ which reads:
 * an `Edge` is child of at most 1 `Face`
 * an `Edge` is a compositional part of exactly 1 `SharedEdge`
 * an `Edge` is parent of exactly 2 `Vertex`s
-* a `Vertex` is child of 1 or 2 `Edge`s
+* a `Vertex` is child of at most 2 `Edge`s
 * a `Vertex` is a compositional part of exactly 1 `SharedVertex`
 * a `SharedEdge` contains any number ´Edge´s
 * a `SharedEdge` is parent of exactly 2 `SharedVertex`
