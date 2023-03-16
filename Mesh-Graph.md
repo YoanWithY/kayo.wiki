@@ -46,7 +46,7 @@ Let's create two edges. Now the graph is more complicated:
 ![Vertices Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphEdgesGraph.svg)
 
 An "E" represents a `SharedEdge` and an "e" an `Edge`. Now let's test against the requirements of the model:
-- [x] a `SharedEdge` contains any number ´Edge´s
+- [x] a `SharedEdge` contains any number `Edge`s
 - [x] a `SharedEdge` is parent of exactly 2 `SharedVertex`
 - [x] a `Vertex` is child of at most 2 `Edge`s
 - [x] a `Vertex` is a compositional part of exactly 1 `SharedVertex`
