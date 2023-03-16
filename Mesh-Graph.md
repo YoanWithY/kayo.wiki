@@ -7,7 +7,7 @@ The meta mesh graph describes how the concepts of the mesh are related to one an
 
 which reads:
 * a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edge`s `SharedEdge`
-* an `Edge` is child of exactly 1 `Face`
+* an `Edge` is child of at most 1 `Face`
 * an `Edge` is a compositional part of exactly 1 `SharedEdge`
 * an `Edge` is parent of exactly 2 `Vertex`s
 * a `Vertex` is child of 1 or 2 `Edge`s
