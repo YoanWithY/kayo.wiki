@@ -49,4 +49,33 @@ $$\mathbf{O} = (\mathbf{func} _{RGB}( \mathbf{S} _{f _{RGB}} \circ \mathbf{S} _{
 
 This leaves us with $15^2 \cdot 5 \cdot 8^2 \cdot 5 = 360.000$ possible blend functions. In practice most of them do not make any sense and even worse: those are still not enough to produce the all essential blending operations.
 # Blend Over
-The 
+The blend over operation is the "natural" operation when layering one transparent image over another. There are a thew cases to consider with the blend over operation.
+
+## Straight vs Premultiplied Alppha
+|     | RGB | A |
+| --- | --- | --- |
+| straight | the albedo of the pixel | the opacity of this layer |
+| premultiplied | the emission of the pixel | the occlusion of the layer beneath | 
+
+While premultiplied alpha is less intuitive, it has some major advantages, as well mathematically and conceptionally, as we will see in the next sections.
+
+## Straight Alpha
+## Opaque Destination
+If the alpha of the destination is known to be $1$ the mathematical model is
+$$\mathbf{O} = (\mathbf{S}_A \mathbf{S} _{RGB} + (1 - \mathbf{S}_A) \mathbf{D} _ {RGB}, 1)$$
+which translates to
+```typescript
+gl.blendEquation(gl.FUNC_ADD);
+gl.blendFunctionSeperate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+```
+## Transparent Destination
+If the alpha of the destination is not $1$, a variety of interpretations is possible. Usually a model as described in [Compositing Digital Images](https://graphics.pixar.com/library/Compositing/paper.pdf)" is employed to deal with this case, as the result is very intuitive. The geometric interpretation of the model is:
+
+![Blend over](https://github.com/YoanWithY/kayo/blob/main/wiki/blendover.svg)
+
+which yields
+
+$\displaystyle \mathbf{O}_A = \mathbf{S}_A + (1 - \mathbf{S}_A)\mathbf{D}_A$
+
+$\displaystyle \mathbf{O} _{RGB} = \frac{\mathbf{S}_A \mathbf{S} _{RGB} + (1 - \mathbf{S}_A) \mathbf{D}_A \mathbf{D} _{RGB}}{\mathbf{O}_A}$
+
