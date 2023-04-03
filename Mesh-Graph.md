@@ -73,9 +73,6 @@ Let's focus on the interaction layer first. The concept of what I call a ***shar
 
 Structurally these are 2 triangles each defined by 3 vertices. 6 Vertices in total. But one intuitively understands this structure as build by 4 vertices. This is because two vertices share the same position attribute value. As $V_1$ is moved we would expect both triangles to adapt. The position attribute is somewhat special as it is what will eventually build the geometry, which kind of is the point of all the effort. The graph of the structure would look like this (interaction layer):
 
-![Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphOrdered.svg) or
-![Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphSorted.svg)
-
 The fully featured version would look like:
 
 ![Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraphFull.svg)
