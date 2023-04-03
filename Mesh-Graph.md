@@ -6,7 +6,7 @@ The meta mesh graph describes how the concepts of the mesh are related to one an
 ![Meta Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MetaMeshGraph.svg)
 
 which reads:
-* a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edge`s `SharedEdge`
+* a `Face` is parent of at least 3 `Vertex`s and indirect parent of these `Vertex`'s `SharedVertex`
 * an `Edge` is child of at most 1 `Face`
 * an `Edge` is a compositional part of exactly 1 `SharedEdge`
 * an `Edge` is parent of exactly 2 `Vertex`s
@@ -16,12 +16,6 @@ which reads:
 * a `SharedEdge` is parent of exactly 2 `SharedVertex`
 * a `SharedVertex` is child of any number of `SharedEdge`s
 * a `SharedVertex` contains any number of `Vertex`s
-
-Also: For each `SharedEdge` $E_0$ associated with a `Face` there must exist two other `SharedEdges` $E_1,E_2$ such that one is associated with one same `SharedVertx` as $E_0$ and the other is associated with the other `SharedVertex` from $E_0$. Or more formaly:
-* $\text{FE} \subseteq \text{Face} \times \text{SharedEdge}$
-* $\text{EV} \subseteq \text{SharedEdge} \times \text{SharedVertex}$
-$$\forall F \in \text{Face} : \forall (F, E_0) \in \text{FE}: \exists! (F,E_1),(F,E_2) \in \text{FE}: E_0\ \text{EV}\ V_0 \land E_1\ \text{EV}\ V_0 \land E_0\ \text{EV}\ V_1 \land E_2\ \text{EV}\ V_1$$
-* with $E_0 \neq E_1$ and $E_0 \neq E_2$ and $E_1 \neq E_2$ and $V_0 \neq V_1$
 
 # Building Intuition with Examples
 While the concept of points, edges and faces seams simple and intuitive there are some properties that are not that obvious. Let us focus on the simple cases though as understanding them will reveal why the meta scene graph is the way it is.
@@ -59,7 +53,7 @@ Let's create a Face. The graph gets even more complicated:
 ![Face Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphFaceGeometry.svg) yields 
 ![Face Geometry](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphFaceGraph.svg)
 
-- [x] a `Face` is parent of at least 3 `Edge`s and indirect parent of these `Edge`s `SharedEdge`
+- [x] a `Face` is parent of at least 3 `Vertex`s and indirect parent of these `Vertex`'s `SharedVertex`
 - [x] an `Edge` is child of at most 1 `Face`
 - [x] an `Edge` is a compositional part of exactly 1 `SharedEdge`
 - [x] an `Edge` is parent of exactly 2 `Vertex`s
