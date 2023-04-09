@@ -13,6 +13,7 @@ which reads:
 * a `SharedVertex` is child of any number of `SharedEdge`s
 * a `SharedVertex` contains any number of `Vertex`s
 
+The structure is designed to store only thew information explicitly. This data structure is rather simple and a lot of information is stored implicitly. For example a geometrical face is defined by a tuple of points. Note that it is a tuple and not a set. Thus, the order is relevant. Another example are the faces that a shared edge touches. This information is not stored explicitly but rather can be queried by analyzing the connected shared vertices.
 # Building Intuition with Examples
 While the concept of points, edges and faces seams simple and intuitive there are some properties that are not that obvious. Let us focus on the simple cases though as understanding them will reveal why the meta scene graph is the way it is.
 ## Vertices
