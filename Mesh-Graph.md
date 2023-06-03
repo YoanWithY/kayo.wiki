@@ -59,3 +59,9 @@ Structurally these are 2 triangles each defined by 3 vertices. 6 Vertices in tot
 ![Mesh Graph](https://github.com/YoanWithY/kayo/blob/main/wiki/MeshGraphSharedGraph.svg)
 
 As you can see it is not as trivial as it first seams. Finding a data structure that is both easily navigable for algorithms and humans that is also space efficient and GPU vertex data layout friendly is anything but trivial.
+
+# Polygon Triangulation
+Triangulation (in CG) is the process of finding a representation for a shape entirely made of triangles. This step is necessary because GPUs can only (effectively) render triangles. By looking at the definition of a face in the mesh, one can tell that a polygon is defined as a tuple of vertices. Unlike common mathematical definitions, this one does not demand the vertices to lie in one plane. This is a problem as there is no uniquely defined surface anymore. Depending on the type of polygon, the triangulation process may be more or less complicated. The following properties of polygons make the process more complicated.
+| [concavity](https://en.wikipedia.org/wiki/Concave_polygon) | [self-intersection](https://en.wikipedia.org/wiki/Crossed_polygon) | [skew](https://en.wikipedia.org/wiki/Skew_polygon) |
+| --- | --- | --- |
+|![concave polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/concave_polygon.svg)|![coressed_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/crossed_polygon.svg)|![skew_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/skew_polygon.svg)
