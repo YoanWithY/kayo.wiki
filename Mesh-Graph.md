@@ -76,8 +76,12 @@ While there are some sophisticated methods to generate a shape from crossed poly
 Note: in 3D a crossed polygon is a weird edge case. A set of vertices must lie in one plane and than be ordered in such a way that the edges intersect. While this is unlikely, it is not difficult to construct such a situation.
 
 ## Triangulating Concave 2D Polygons
-The issue with concave polygons is, that not every consecutive 3-tuple of vertices is a valid triangle of the polygon. Gladly, it is not difficult to determine which triangles are valid and which not. Every convex vertex and its left and right vertex form an triangle. This triangle is an [ear](https://en.wikipedia.org/wiki/Vertex_(geometry)#Ears) if no other vertex lies inside this triangle. Every ear is a valid triangle of the triangulation. consider the following graphics:
+The issue with concave polygons is, that not every consecutive 3-tuple of vertices is a valid triangle of the polygon. Gladly, it is not difficult to determine which triangles are valid and which not. Every convex vertex and its left and right vertex form a triangle. This triangle is an [ear](https://en.wikipedia.org/wiki/Vertex_(geometry)#Ears) if no other vertex lies inside this triangle. Every ear is a valid triangle of the triangulation. consider the following graphics:
 
 ![ear_and_mouth](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/ear_and_mouth_polygon.svg)
 
 Try finding an ear that does not hold to the requirements and you will start to build an intuition for why it is necessary.
+
+Note: with crossed polygons allowed, most of this considerations do not hold:
+
+![selfintersecting_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/selfintersecting_polygon.svg)
