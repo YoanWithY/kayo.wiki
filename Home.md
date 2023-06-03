@@ -1,1 +1,1 @@
-Welcome to the kayo wiki!
+Welcome to the Kayo-Engine Wiki! This Wiki is more about documenting the algorithmic and principal concepts of the engine. It is not user guide. Reading this wiki requires general understanding of CG-concepts and what they try to achieve.
