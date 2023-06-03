@@ -64,4 +64,18 @@ As you can see it is not as trivial as it first seams. Finding a data structure 
 Triangulation (in CG) is the process of finding a representation for a shape entirely made of triangles. This step is necessary because GPUs can only (effectively) render triangles. By looking at the definition of a face in the mesh, one can tell that a polygon is defined as a tuple of vertices. Unlike common mathematical definitions, this one does not demand the vertices to lie in one plane. This is a problem as there is no uniquely defined surface anymore. Depending on the type of polygon, the triangulation process may be more or less complicated. The following properties of polygons make the process more complicated.
 | [concavity](https://en.wikipedia.org/wiki/Concave_polygon) | [self-intersection](https://en.wikipedia.org/wiki/Crossed_polygon) | [skew](https://en.wikipedia.org/wiki/Skew_polygon) |
 | --- | --- | --- |
-|![concave polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/concave_polygon.svg)|![coressed_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/crossed_polygon.svg)|![skew_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/skew_polygon.svg)
+|![concave polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/concave_polygon.svg)|![coressed_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/crossed_polygon.svg)|![skew_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/skew_polygon.svg)|
+
+Note that there are more edge cases like a polygon with an area of zero or a polygon that has some vertices at the same location. For this case I define the following behavior:
+
+If an edge has length 0, no triangle will be generated from that edge. 3 NAN-Valued-Vertices will be stored instead of the triangle that would have been generated with this edge.
+
+## Triangulating Crossed 2D Polygons
+While there are some sophisticated methods to generate a shape from crossed polygons in 2D, there is not really a way to triangulate such a polygon without major drawbacks. From now on all considerations will assume non crossed polygons. With other words: we will develop the algorithms as if we knew to have non crossed polygons and only make adjustments if absolutely necessary. In short: we don't care about making crossed polygons look good.
+
+Note: in 3D a crossed polygon is a weird edge case. A set of vertices must lie in one plane and than be ordered in such a way that the edges intersect. While this is unlikely, it is not difficult to construct such a situation.
+
+## Triangulating Concave 2D Polygons
+The issue with concave polygons is, that no every consecutive 3-tuple of vertices is a valid triangle of the polygon. Gladly it is not difficult to determine which triangles are valid and which not. Every convex vertex and its left and right vertex form an triangle. This triangle is an [ear](https://en.wikipedia.org/wiki/Vertex_(geometry)#Ears) if no other vertex lies inside this triangle. Every ear is a valid triangle of the triangulation. consider the following graphics:
+
+![ear_and_mouth](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/ear_and_mouth.svg)|
