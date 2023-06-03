@@ -78,4 +78,6 @@ Note: in 3D a crossed polygon is a weird edge case. A set of vertices must lie i
 ## Triangulating Concave 2D Polygons
 The issue with concave polygons is, that no every consecutive 3-tuple of vertices is a valid triangle of the polygon. Gladly it is not difficult to determine which triangles are valid and which not. Every convex vertex and its left and right vertex form an triangle. This triangle is an [ear](https://en.wikipedia.org/wiki/Vertex_(geometry)#Ears) if no other vertex lies inside this triangle. Every ear is a valid triangle of the triangulation. consider the following graphics:
 
-![ear_and_mouth](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/ear_and_mouth.svg)|
+![ear_and_mouth](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/ear_and_mouth_polygon.svg)
+
+Try finding an ear that does not hold to the requirements and you will start to build an intuition for why it is necessary.
