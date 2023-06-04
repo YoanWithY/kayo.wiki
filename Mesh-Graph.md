@@ -70,18 +70,60 @@ Note that there are more edge cases like a polygon with an area of zero or a pol
 
 If an edge has length 0, no triangle will be generated from that edge. 3 NAN-Valued-Vertices will be stored instead of the triangle that would have been generated with this edge.
 
+This is similar to the concept of [degenerate triangles](https://en.wikipedia.org/wiki/Degeneracy_(mathematics)#In_geometry) with the difference that 
+
 ## Triangulating Crossed 2D Polygons
 While there are some sophisticated methods to generate a shape from crossed polygons in 2D, there is not really a way to triangulate such a polygon without major drawbacks. From now on all considerations will assume non crossed polygons. With other words: we will develop the algorithms as if we knew to have non crossed polygons and only make adjustments if absolutely necessary. In short: we don't care about making crossed polygons look good.
 
 Note: in 3D a crossed polygon is a weird edge case. A set of vertices must lie in one plane and than be ordered in such a way that the edges intersect. While this is unlikely, it is not difficult to construct such a situation.
 
 ## Triangulating Concave 2D Polygons
-The issue with concave polygons is, that not every consecutive 3-tuple of vertices is a valid triangle of the polygon. Gladly, it is not difficult to determine which triangles are valid and which not. Every convex vertex and its left and right vertex form a triangle. This triangle is an [ear](https://en.wikipedia.org/wiki/Vertex_(geometry)#Ears) if no other vertex lies inside this triangle. Every ear is a valid triangle of the triangulation. consider the following graphics:
+The issue with concave polygons is, that not every consecutive 3-tuple of vertices is a valid triangle of the polygon. Gladly, for [simple polygons](https://en.wikipedia.org/wiki/Simple_polygon) with known winding it is not difficult to determine which triangles are valid and which not. Every convex vertex and its left and right vertex form a triangle. This triangle is an [ear](https://en.wikipedia.org/wiki/Vertex_(geometry)#Ears) if no other vertex lies inside this triangle. Every ear is a valid triangle of the triangulation. The [Two Ears theorem](https://en.wikipedia.org/wiki/Two_ears_theorem) guaranties that each simple polygon with more than 3 vertices has at least two ears. Consider the following graphics:
 
 ![ear_and_mouth](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/ear_and_mouth_polygon.svg)
 
-Try finding an ear that does not hold to the requirements and you will start to build an intuition for why it is necessary.
+Try finding an ear that does not hold to the requirements and you will start to build an intuition for why that is the case. I did not try to mathematically proof that, so feel free to find a counterexample.
 
 Note: with crossed polygons allowed, most of this considerations do not hold:
 
 ![selfintersecting_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/selfintersecting_polygon.svg)
+## Triangulating planar 2D Polygons
+Now we want to put together an algorithm that can handle all the edge cases. Here is some pseudo C++, given a polygon `p`.
+
+```c++
+// pushes the triangle the polygon currently points to and increments the pointer to the next vertex
+void emitTriangleToVAO(polygon p){
+	vertex v = polygon.currentVertex;
+	vao.pushVertices(v, v.next, v.prev);
+	p.nextVertex();
+}
+
+// pushes a NAN-Valued-Triangle and increments the pointer of the polygon to the next vertex
+void emitNANTriangleToVAO(polygon p){
+	vao.pushVertices(NAN_VERTEX, NAN_VERTEX, NAN_VERTEX);
+	p.nextVertex();
+}
+
+void triangulatePolygon(polygon p){
+	if(p.size < 3)
+		return;
+
+	if(p.currentVertex.isDegenerate(){
+		emitNANTriagnleToVAO();
+		if(p.size < 3)
+			return;
+	}
+
+	if(p.size() == 3){
+		emitTriangleToVao(p);
+		return;
+	}
+
+	if(p.currentVertex.isEar())
+		emitTriangleToVao(p);
+	else 
+		p.nextVertex();
+	
+	triangulatePolygon(p);		
+}
+```
