@@ -66,11 +66,9 @@ Triangulation (in CG) is the process of finding a representation for a shape ent
 | --- | --- | --- |
 |![concave polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/concave_polygon.svg)|![coressed_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/crossed_polygon.svg)|![skew_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/skew_polygon.svg)|
 
-Note that there are more edge cases like a polygon with an area of zero or a polygon that has some vertices at the same location. For this case I define the following behavior:
+Note that there are more edge cases like a polygon with an area of zero or a polygon that has some vertices at the same location. Polygons with an area of zero are called [degenerate polygons](https://en.wikipedia.org/wiki/Degeneracy_(mathematics)#In_geometry). For this case I define the following behavior:
 
-If an edge has length 0, no triangle will be generated from that edge. 3 NAN-Valued-Vertices will be stored instead of the triangle that would have been generated with this edge.
-
-This is similar to the concept of [degenerate triangles](https://en.wikipedia.org/wiki/Degeneracy_(mathematics)#In_geometry) with the difference that 
+If a triangle has an area of 0, 3 NAN-Valued-Vertices will be stored instead of the triangle that would have been generated.
 
 ## Triangulating Crossed 2D Polygons
 While there are some sophisticated methods to generate a shape from crossed polygons in 2D, there is not really a way to triangulate such a polygon without major drawbacks. From now on all considerations will assume non crossed polygons. With other words: we will develop the algorithms as if we knew to have non crossed polygons and only make adjustments if absolutely necessary. In short: we don't care about making crossed polygons look good.
