@@ -85,43 +85,17 @@ Try finding an ear that does not hold to the requirements and you will start to 
 Note: with crossed polygons allowed, most of this considerations do not hold:
 
 ![selfintersecting_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/selfintersecting_polygon.svg)
-## Triangulating planar 2D Polygons
-Now we want to put together an algorithm that can handle all the edge cases. Here is some pseudo C++, given a polygon `p`.
+## Triangulating skew polygon
+Now this may actually be the hardest part. The issue is that skew polygons create a volume with multiple possible "valid" triangulations that are not equivalent. The goal is to find an algorithm that produces results that feel intuitive by human standards. My idea is to first simplify the problem by finding a 2D, possibly not self intersecting, representation of the arbitrary skew polygon and running the triangulation on that. Bevor any other considerations, we can savely emit all degenerate triangles, as the order of emission is not relevant, leaving us with only non degenerate geometry. Given a tuple of these points $P_i$ ($i$ starting at 0) we do the following steps:
+* Find an orthogonal basis for a tangent space that approximates the polygon (TBN-Matrix)
+  * calculate the average point $M$ of these point.
+  * for each point $P_i$ calculate $t_i = \overrightarrow{MP_i}$.
+  * calculate the estimated normal $\displaystyle n = \sum_{i = 0}^{|P|}t_i \times t_{i+1 \mod |P|}$ sum of pairwise consecutive cross products of $t_i$.
+  * calculate bitangent $b = n \times t_0$.
+  * calculate tangent $t = b \times n$.
+  * we found the orthogonal basis $\mathrm{TBN}$.
+* find 2D representation $p_i$ of the polygon $P_i$.
+  * $p_i = \mathrm{vec_2}(P_i \cdot \mathrm{TBN})$.
+* triangulate $p_i$ while emitting the data of $P_i$.
 
-```c++
-// pushes the triangle the polygon currently points to and increments the pointer to the next vertex
-void emitTriangleToVAO(polygon p){
-	vertex v = polygon.currentVertex;
-	vao.pushVertices(v, v.next, v.prev);
-	p.nextVertex();
-}
-
-// pushes a NAN-Valued-Triangle and increments the pointer of the polygon to the next vertex
-void emitNANTriangleToVAO(polygon p){
-	vao.pushVertices(NAN_VERTEX, NAN_VERTEX, NAN_VERTEX);
-	p.nextVertex();
-}
-
-void triangulatePolygon(polygon p){
-	if(p.size < 3)
-		return;
-
-	if(p.currentVertex.isDegenerate(){
-		emitNANTriagnleToVAO();
-		if(p.size < 3)
-			return;
-	}
-
-	if(p.size() == 3){
-		emitTriangleToVao(p);
-		return;
-	}
-
-	if(p.currentVertex.isEar())
-		emitTriangleToVao(p);
-	else 
-		p.nextVertex();
-	
-	triangulatePolygon(p);		
-}
-```
+While this works quite well with polygons that are not to complicated this approach has a thew drawbacks. First, it is computationally expensive. Second, there a some cases of symmetrical skew polygons that will cause the 2D estimate to be degenerate.
