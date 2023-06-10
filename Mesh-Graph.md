@@ -86,16 +86,48 @@ Note: with crossed polygons allowed, most of this considerations do not hold:
 
 ![selfintersecting_polygon](https://github.com/YoanWithY/kayo/blob/main/wiki/graphics/svg/selfintersecting_polygon.svg)
 ## Triangulating skew polygon
-Now this may actually be the hardest part. The issue is that skew polygons create a volume with multiple possible "valid" triangulations that are not equivalent. The goal is to find an algorithm that produces results that feel intuitive by human standards. My idea is to first simplify the problem by finding a 2D, possibly not self intersecting, representation of the arbitrary skew polygon and running the triangulation on that. Bevor any other considerations, we can savely emit all degenerate triangles, as the order of emission is not relevant, leaving us with only non degenerate geometry. Given a tuple of these points $P_i$ ($i$ starting at 0) we do the following steps:
-* Find an orthogonal basis for a tangent space that approximates the polygon (TBN-Matrix)
-  * calculate the average point $M$ of these point.
-  * for each point $P_i$ calculate $t_i = \overrightarrow{MP_i}$.
-  * calculate the estimated normal $\displaystyle n = \sum_{i = 0}^{|P|}t_i \times t_{i+1 \mod |P|}$ sum of pairwise consecutive cross products of $t_i$.
-  * calculate bitangent $b = n \times t_0$.
-  * calculate tangent $t = b \times n$.
-  * we found the orthogonal basis $\mathrm{TBN}$.
-* find 2D representation $p_i$ of the polygon $P_i$.
-  * $p_i = \mathrm{vec_2}(P_i \cdot \mathrm{TBN})$.
-* triangulate $p_i$ while emitting the data of $P_i$.
+Now this may actually be the hardest part. The issue is that skew polygons create a volume with multiple possible "valid" triangulations that are not equivalent. The goal is to find an algorithm that produces results that feel intuitive by human standards. My idea is to first simplify the problem by finding a 2D, possibly not self intersecting, representation of the arbitrary skew polygon and running the triangulation on that. Given a polygon P and a tuple of points as doubly linked list, this is some pseudo typescript showing the algorithm.
+```typescript
+function triangulate(P: Polygon) {
+    P.emitDegenerate(); // emits all triangles that have no area
 
-While this works quite well with polygons that are not to complicated this approach has a thew drawbacks. First, it is computationally expensive. Second, there a some cases of symmetrical skew polygons that will cause the 2D estimate to be degenerate.
+    // -> At this point the polygon has no degenerate triangles any more.
+
+    if (P.size < 3)		// If the number of vertices in the polygon is smaller than 3, we are done.
+        return;
+
+    if (P.size == 3) {		// If the number of vertices in the polygon is equal to 3, the triangulation is clear.
+        P.emitTriangle();	// Emits the current triangle.
+        return;
+    }
+
+    // -> At this point the polygon has more than 3 vertices but no degenerate triangles.
+
+    if (
+	P.normal.length == 0	/* If normal is 0 some weird symetric edge case occured.
+				We do not even bother trying to solve that systematically. */
+        || P.isConvex()
+				/* If the winding of all vertices against the estimated normal is counter clockwise,
+ 				we triangulate it as if it was a simple convex polygon. */
+    ) {
+        P.emitSequentially();	// Emit all triangles as a fan. O(n) case.
+        return;
+    }
+
+    // -> At this point the polygon has more than 3 vertices, is concave at some point but has no degenerate triangles.
+
+    const projectedPolygon = P.projection();	// project the polygon on the plane of the estimated normal
+
+    while (true) {
+        if (projectedPolygon.current.isEar()) {
+            P.current = projectedPolygon.current.vertex;
+            P.emitTriangle();
+            break;
+        }
+
+        projectedPolygon.next();
+    }
+
+    triangulate(P);
+}
+```
